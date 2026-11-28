@@ -1,0 +1,2 @@
+#%Module
+setenv TEST_VAR_MODULE "environment variable ends in space "

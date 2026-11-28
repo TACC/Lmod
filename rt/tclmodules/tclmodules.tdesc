@@ -40,6 +40,8 @@ testdescript = {
      runLmod show report/1.0                   # 14
      runLmod help report/1.0                   # 15
      runLmod unload report/1.0                 # 16
+     runLmod load   trailingSpaces             # 17
+
 
      HOME=$ORIG_HOME
      cat _stdout.[0-9][0-9][0-9] > _stdout.orig
