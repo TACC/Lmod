@@ -2,7 +2,7 @@
 step 1
 lua ProjectDIR/src/lmod.in.lua shell --regression_testing --version
 ===========================
-Modules based on Lua: Version 8.7.65 2025-08-05 10:24 -06:00
+Modules based on Lua: Version 9.5 2026-11-19 19:10 -06:00
     https://lmod.readthedocs.io
 ===========================
 step 2
@@ -33,9 +33,10 @@ step 6
 lua ProjectDIR/src/lmod.in.lua shell --regression_testing avail
 ===========================
 ProjectDIR/rt/tclmodules/mf
-   a/1.0                      help/1.0        hide/2.0       (D)    showMe/1.0
-   earlyLateOutput/2.0 (L)    help/2.0 (D)    outputMode/1.0
-   getenv/1.0                 hide/1.0        report/1.0
+   a/1.0                      help/2.0       (D)    report/1.0
+   earlyLateOutput/2.0 (L)    hide/1.0              showMe/1.0
+   getenv/1.0                 hide/2.0       (D)    trailingSpaces/1.0
+   help/1.0                   outputMode/1.0
   Where:
    D:  Default Module
    L:  Module is loaded
@@ -62,6 +63,7 @@ The following is a list of the modules and extensions currently available:
   outputMode: outputMode/1.0
   report: report/1.0
   showMe: showMe/1.0
+  trailingSpaces: trailingSpaces/1.0
 To learn more about a package execute:
    $ module spider Foo
 where "Foo" is the name of a module.
@@ -113,3 +115,7 @@ step 16
 lua ProjectDIR/src/lmod.in.lua shell --regression_testing unload report/1.0
 ===========================
 line of text to report
+===========================
+step 17
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing load trailingSpaces
+===========================
