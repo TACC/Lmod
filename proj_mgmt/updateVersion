@@ -128,7 +128,7 @@ end
 -- @param fn A file path
 function isFile(fn)
    if (fn == nil) then return false end
-   local my_stat = stat.stat(fn)
+   local my_stat = stat.lstat(fn)
    if (not my_stat) then
       return false
    end

@@ -46,7 +46,6 @@ require("string_utils")
 
 local Version      = require("Version")
 local access       = posix.access
-local arg_0        = arg[0]
 local base64       = require("base64")
 local concatTbl    = table.concat
 local cosmic       = require("Cosmic"):singleton()

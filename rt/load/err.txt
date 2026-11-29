@@ -1,8 +1,8 @@
 ===========================
 step 1
-lua ProjectDIR/src/lmod.in.lua shell --regression_testing --version
+lua ./myModuleCmd shell --version
 ===========================
-Modules based on Lua: Version 9.4.5 2026-10-13 12:08 +01:00
+Modules based on Lua: Version 9.5 2026-11-19 19:10 -06:00
     https://lmod.readthedocs.io
 ===========================
 step 2

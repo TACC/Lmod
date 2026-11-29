@@ -26,13 +26,14 @@ testdescript = {
      initStdEnvVars
      MODULEPATH_ROOT=$(testDir)/mf;  export MODULEPATH_ROOT
 
-     remove_generated_lmod_files mf
+     remove_generated_lmod_files mf myModuleCmd
 
      cp $(projectDir)/init/lmodrc.lua .lmodrc.lua
      mkdir -p mf/bad_symlink
      ln -s 1.0.lua mf/bad_symlink/2.0.lua
+     ln -s $projectDir/src/lmod.in.lua myModuleCmd
 
-     runLmod --version                                      #  1
+     runMe   $LUA_EXEC ./myModuleCmd shell --version        #  1
      runLmod use -a $testDir/mf/Core $testDir/mf/Beta       #  2
      runLmod use $testDir/mf/notDir  $outputDir/mf          #  3
      runLmod load admin PrgEnv                              #  4

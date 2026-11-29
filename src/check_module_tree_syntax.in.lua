@@ -52,24 +52,12 @@ package.path   = sys_lua_path
 package.cpath  = sys_lua_cpath
 
 _G._DEBUG      = false
-local arg_0    = arg[0]
 local posix    = require("posix")
 local access   = posix.access
 local getuid   = posix.getuid
-local readlink = require("posix.unistd").readlink
-local stat     = require("posix.sys.stat")
+local realpath = require("posix.stdlib").realpath
+local arg_0    = realpath(arg[0])
 local stderr   = io.stderr
-
-local my_stat  = stat.stat(arg_0)
-while (stat.S_ISLNK(my_stat.st_mode) ~= 0) do
-   local lnk = readlink(arg_0)
-   if (arg_0:find("/") and (lnk:find("^/") == nil)) then
-      local dir = arg_0:gsub("/[^/]*$","")
-      lnk       = dir .. "/" .. lnk
-   end
-   arg_0   = lnk
-   my_stat = stat.stat(arg_0)
-end
 
 local ia,ja = arg_0:find(".*/")
 local LuaCommandName_dir = "./"

@@ -1,6 +1,6 @@
 ===========================
 step 1
-lua ProjectDIR/src/lmod.in.lua shell --regression_testing --version
+lua ./myModuleCmd shell --version
 ===========================
 ===========================
 step 2
