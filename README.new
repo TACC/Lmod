@@ -65,3 +65,5 @@ Lmod 9.5+
             * Move l_cleanEnv() to convertSh2MF.lua
             * Issue #869: Var:new(): Use env value if available
 
+W.I.P:
+    (9.5.1) * Issue #872: Use realpath on commands; fix tools/fileOps.lua to use stat.lstat
