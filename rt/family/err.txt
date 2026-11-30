@@ -2,7 +2,7 @@
 step 1
 lua ProjectDIR/src/lmod.in.lua shell --regression_testing --version
 ===========================
-Modules based on Lua: Version 9.4.5 2026-10-13 12:08 +01:00
+Modules based on Lua: Version 9.5 2026-11-19 19:10 -06:00
     https://lmod.readthedocs.io
 ===========================
 step 2
@@ -121,3 +121,31 @@ Lmod has detected the following error: family names must be start with a letter 
 While processing the following module(s):
     Module fullname  Module Filename
     tcc/1.0          ProjectDIR/rt/family/mf/Core/tcc/1.0.lua
+===========================
+step 8
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing purge
+===========================
+===========================
+step 9
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing load aarch-init
+===========================
+===========================
+step 10
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing load EESSI-init
+===========================
+DEBUG loading module: EESSI/1.0, from: ProjectDIR/rt/family/mf2/EESSI/EESSI/1.0.lua
+DEBUG loading module: EESSI-init, from: ProjectDIR/rt/family/mf2/Core/EESSI-init.lua
+Lmod is automatically replacing "aarch-init" with "EESSI-init".
+DEBUG unloading module: aarch-init, from: ProjectDIR/rt/family/mf2/Core/aarch-init.lua
+DEBUG unloading module: EESSI/1.0, from: ProjectDIR/rt/family/mf2/EESSI/EESSI/1.0.lua
+DEBUG unloading module: EESSI-init, from: ProjectDIR/rt/family/mf2/Core/EESSI-init.lua
+DEBUG loading module: EESSI/1.0, from: ProjectDIR/rt/family/mf2/EESSI/EESSI/1.0.lua
+DEBUG loading module: EESSI-init, from: ProjectDIR/rt/family/mf2/Core/EESSI-init.lua
+===========================
+step 11
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing list
+===========================
+Currently Loaded Modules:
+  1) EESSI/1.0   2) EESSI-init (S)
+  Where:
+   S:  Module is Sticky, requires --force to unload or purge

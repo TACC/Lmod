@@ -35,6 +35,25 @@ testdescript = {
      # Test for bad family name
      runLmod load tcc                          # 7
 
+     ####################################
+     # Test for EESI family test
+
+     runLmod purge                             # 8
+     unsetMT
+     export LMOD_SITEPACKAGE_PREPEND=$(testDir)/mySitePackage.lua
+     export MODULEPATH_ROOT=$(testDir)/mf2
+     export MODULEPATH=$MODULEPATH_ROOT/Core
+     runLmod load aarch-init                   # 9
+     export HOOK_DEBUG=TRUE
+     runLmod load EESSI-init                   #10
+     export HOOK_DEBUG=FALSE
+     runLmod list                              #11
+
+
+   
+
+
+
      HOME=$ORIG_HOME
      cat _stdout.[0-9][0-9][0-9] > _stdout.orig
      joinBase64Results  -bash  _stdout.orig _stdout.new
