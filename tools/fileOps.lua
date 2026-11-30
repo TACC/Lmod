@@ -127,7 +127,7 @@ end
 -- @param d A file path
 function isDir(path)
    if (path == nil) then return false end
-   local my_stat = stat.stat(path)
+   local my_stat = stat.lstat(path)
    if (not my_stat) then
       return false
    end
@@ -135,8 +135,8 @@ function isDir(path)
       return true
    end
    if (stat.S_ISLNK(my_stat.st_mode) ~= 0) then
-      path = path .. '/'
       my_stat = stat.stat(path)
+      if (not my_stat) then return false end
       return stat.S_ISDIR(my_stat.st_mode) ~= 0
    end
    return false
@@ -147,7 +147,7 @@ end
 -- @param fn A file path
 function isFile(fn)
    if (fn == nil) then return false end
-   local my_stat = stat.stat(fn)
+   local my_stat = stat.lstat(fn)
    if (not my_stat) then
       return false
    end
@@ -162,7 +162,7 @@ end
 
 function exists(fn)
    if (fn == nil) then return false end
-   local my_stat = stat.stat(fn)
+   local my_stat = stat.lstat(fn)
    if (not my_stat) then
       return false
    end
