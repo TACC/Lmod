@@ -135,8 +135,8 @@ function isDir(path)
       return true
    end
    if (stat.S_ISLNK(my_stat.st_mode) ~= 0) then
-      path = path .. '/'
-      my_stat = stat.lstat(path)
+      my_stat = stat.stat(path)
+      if (not my_stat) then return false end
       return stat.S_ISDIR(my_stat.st_mode) ~= 0
    end
    return false

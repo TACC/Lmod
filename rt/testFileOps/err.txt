@@ -1,0 +1,23 @@
+===========================
+step 1
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing --version
+===========================
+Modules based on Lua: Version 9.5 2026-11-19 19:10 -06:00
+    https://lmod.readthedocs.io
+===========================
+step 2
+lua ProjectDIR/proj_mgmt/testFileOps.lua myFile.foo noFile.foo myDir myLink.foo myLnkDir
+===========================
+isFile(myFile):   true
+isFile(noFile):   false
+isFile(myDir):    false
+isFile(myLnkDir): OutputDIR/myDir
+isFile(myLink):   true
+exists(myFile):   true
+exists(noFile):   false
+exists(myDir):    true
+isDir(myDir):     true
+isDir(myFile):    false
+isDir(myLink):    false
+isDir(noFile):    false
+isDir(myLnkDir):  true
