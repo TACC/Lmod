@@ -64,4 +64,6 @@ Lmod 9.5+
             * Update Lmod to use new luaposix interface
             * Move l_cleanEnv() to convertSh2MF.lua
             * Issue #869: Var:new(): Use env value if available
+   (9.5.1)  * Issue #864: Added test to show how family() works.
+   
 
