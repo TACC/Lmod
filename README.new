@@ -64,6 +64,6 @@ Lmod 9.5+
             * Update Lmod to use new luaposix interface
             * Move l_cleanEnv() to convertSh2MF.lua
             * Issue #869: Var:new(): Use env value if available
-
-W.I.P:
-    (9.5.1) * Issue #872: Use realpath on commands; fix tools/fileOps.lua to use stat.lstat
+   (9.5.1)  * Issue #871: Do not trim trailing spaces on strings
+            * Issue #864: Added test to show how family() works.
+            * Issue #872: Use realpath on commands; fix tools/fileOps.lua to use stat.lstat

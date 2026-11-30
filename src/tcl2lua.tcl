@@ -687,7 +687,7 @@ proc doubleQuoteEscaped {str} {
 proc cmdargs { cmd args } {
     global g_outputA
     foreach arg $args {
-	set val [string trimright $arg "\r\n "]
+	set val [string trimright $arg "\r\n"]
         set val [doubleQuoteEscaped $val]
 	lappend cmdArgsL "\"$val\""
     }
@@ -703,7 +703,7 @@ proc cmdargs { cmd args } {
 proc cmdargs_w_mode_select { cmd mode args} {
     global g_outputA
     foreach arg $args {
-	set val [string trimright $arg "\r\n "]
+	set val [string trimright $arg "\r\n"]
         set val [doubleQuoteEscaped $val]
 	lappend cmdArgsL "\"$val\""
     }
@@ -726,7 +726,7 @@ proc depends-on-any { args} {
 proc complete { shellName name args } {
     global g_outputA
     foreach arg $args {
-	set val [string trimright $arg "\r\n "]
+	set val [string trimright $arg "\r\n"]
         set val [doubleQuoteEscaped $val]
 	lappend cmdArgsL $val
     }

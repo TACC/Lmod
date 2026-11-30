@@ -168,3 +168,79 @@ lua ProjectDIR/src/lmod.in.lua shell --regression_testing load tcc
 ===========================
 export __LMOD_LAST_ERROR;
 false
+===========================
+step 8
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing purge
+===========================
+unset CC;
+unset __LMOD_REF_COUNT_LD_LIBRARY_PATH;
+unset LD_LIBRARY_PATH;
+unset LMOD_FAMILY_COMPILER;
+unset LMOD_FAMILY_COMPILER_VERSION;
+unset LMOD_FAMILY_HDF5;
+unset LMOD_FAMILY_HDF5_VERSION;
+unset LMOD_FAMILY_MPI;
+unset LMOD_FAMILY_MPI_VERSION;
+unset LOADEDMODULES;
+__LMOD_REF_COUNT_MODULEPATH=ProjectDIR/rt/family/mf/Core:1;
+export __LMOD_REF_COUNT_MODULEPATH;
+MODULEPATH=ProjectDIR/rt/family/mf/Core;
+export MODULEPATH;
+unset MyMPI_Type;
+__LMOD_REF_COUNT_PATH=ProjectDIR/proj_mgmt:1\;PATH_to_TM:1;
+export __LMOD_REF_COUNT_PATH;
+PATH=ProjectDIR/proj_mgmt:PATH_to_TM;
+export PATH;
+unset TACC_HDF5_BIN;
+unset TACC_HDF5_DIR;
+unset TACC_HDF5_DOC;
+unset TACC_HDF5_INC;
+unset TACC_HDF5_LIB;
+unset _LMFILES_;
+_ModuleTable_='_ModuleTable_={MTversion=3,depthT={},family={},mT={},mpathA={"ProjectDIR/rt/family/mf/Core",},systemBaseMPATH="ProjectDIR/rt/family/mf/Core",}';
+export _ModuleTable_;
+unset __LMOD_LAST_ERROR;
+===========================
+step 9
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing load aarch-init
+===========================
+LMOD_FAMILY_MODENV=aarch-init;
+export LMOD_FAMILY_MODENV;
+LMOD_FAMILY_MODENV_VERSION=false;
+export LMOD_FAMILY_MODENV_VERSION;
+LOADEDMODULES=aarch-init;
+export LOADEDMODULES;
+__LMOD_REF_COUNT_MODULEPATH=ProjectDIR/rt/family/mf2/Core:1\;ProjectDIR/rt/family/mf2/HPC:1;
+export __LMOD_REF_COUNT_MODULEPATH;
+MODULEPATH=ProjectDIR/rt/family/mf2/Core:ProjectDIR/rt/family/mf2/HPC;
+export MODULEPATH;
+_LMFILES_=ProjectDIR/rt/family/mf2/Core/aarch-init.lua;
+export _LMFILES_;
+_ModuleTable_='_ModuleTable_={MTversion=3,depthT={},family={modenv="aarch-init",},mT={["aarch-init"]={actionA={[[append_path("MODULEPATH","ProjectDIR/rt/family/mf2/HPC")]],},fn="ProjectDIR/rt/family/mf2/Core/aarch-init.lua",fullName="aarch-init",loadOrder=1,propT={lmod={sticky=1,},},stackDepth=0,status="active",userName="aarch-init",wV="M.*zfinal",},},mpathA={"ProjectDIR/rt/family/mf2/Core","ProjectDIR/rt/family/mf2/HPC",},systemBaseMPATH="ProjectDIR/rt/family/mf2/Core",}';
+export _ModuleTable_;
+===========================
+step 10
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing load EESSI-init
+===========================
+LMOD_FAMILY_MODENV=EESSI-init;
+export LMOD_FAMILY_MODENV;
+LMOD_FAMILY_MODENV_VERSION=false;
+export LMOD_FAMILY_MODENV_VERSION;
+LOADEDMODULES=EESSI/1.0:EESSI-init;
+export LOADEDMODULES;
+__LMOD_REF_COUNT_MODULEPATH=ProjectDIR/rt/family/mf2/EESSI:1\;ProjectDIR/rt/family/mf2/Core:1;
+export __LMOD_REF_COUNT_MODULEPATH;
+MODULEPATH=ProjectDIR/rt/family/mf2/EESSI:ProjectDIR/rt/family/mf2/Core;
+export MODULEPATH;
+_LMFILES_=ProjectDIR/rt/family/mf2/EESSI/EESSI/1.0.lua:ProjectDIR/rt/family/mf2/Core/EESSI-init.lua;
+export _LMFILES_;
+_ModuleTable_='_ModuleTable_={MTversion=3,depthT={},family={modenv="EESSI-init",},mT={EESSI={fn="ProjectDIR/rt/family/mf2/EESSI/EESSI/1.0.lua",fullName="EESSI/1.0",loadOrder=1,propT={},ref_count=1,stackDepth=1,status="active",userName="EESSI",wV="000000001.*zfinal",},["EESSI-init"]={actionA={[[prepend_path("MODULEPATH","ProjectDIR/rt/family/mf2/EESSI")]],},depT={depA={{sn="EESSI",version={kind="bool",value=true,},},},},fn="ProjectDIR/rt/family/mf2/Core/EESSI-init.lua",fullName="EESSI-init",loadOrder=2,propT={lmod={sticky=1,},},stackDepth=0,status="active",userName="EESSI-init",wV="M.*zfinal",},},mpathA={"ProjectDIR/rt/family/mf2/EESSI","ProjectDIR/rt/family/mf2/Core",},systemBaseMPATH="ProjectDIR/rt/family/mf2/Core",}';
+export _ModuleTable_;
+===========================
+step 11
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing list
+===========================
+MODULEPATH=ProjectDIR/rt/family/mf2/EESSI:ProjectDIR/rt/family/mf2/Core;
+export MODULEPATH;
+_ModuleTable_='_ModuleTable_={MTversion=3,depthT={},family={modenv="EESSI-init",},mT={EESSI={fn="ProjectDIR/rt/family/mf2/EESSI/EESSI/1.0.lua",fullName="EESSI/1.0",loadOrder=1,propT={},ref_count=1,stackDepth=1,status="active",userName="EESSI",wV="000000001.*zfinal",},["EESSI-init"]={actionA={[[prepend_path("MODULEPATH","ProjectDIR/rt/family/mf2/EESSI")]],},depT={depA={{sn="EESSI",version={kind="bool",value=true,},},},},fn="ProjectDIR/rt/family/mf2/Core/EESSI-init.lua",fullName="EESSI-init",loadOrder=2,propT={lmod={sticky=1,},},stackDepth=0,status="active",userName="EESSI-init",wV="M.*zfinal",},},mpathA={"ProjectDIR/rt/family/mf2/EESSI","ProjectDIR/rt/family/mf2/Core",},systemBaseMPATH="ProjectDIR/rt/family/mf2/Core",}';
+export _ModuleTable_;
