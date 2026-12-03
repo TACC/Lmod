@@ -60,7 +60,7 @@ Lmod 9.4+
 
 Lmod 9.5+
    (9.5)    * Issue #867: base64 encode/decode __LMOD_LAST_ERROR string
-            * Support for luaposix 38
+            * Support for luaposix 38 (means that all sites can run Lua 5.5)
             * Update Lmod to use new luaposix interface
             * Move l_cleanEnv() to convertSh2MF.lua
             * Issue #869: Var:new(): Use env value if available
