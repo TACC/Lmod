@@ -61,6 +61,7 @@ sandbox_run    = false
 
 local s_old_write    = nil
 local s_file_methods = nil
+local s_stdio_off    = false
 
 --------------------------------------------------------------------------
 -- Table containing valid functions for modulefiles.
@@ -292,6 +293,7 @@ function sandbox_set_os_exit(func)
 end
 
 function turn_off_stdio()
+   s_stdio_off = true
    s_file_methods = getmetatable(io.stdout).__index  -- any file will do
    s_old_write    = s_file_methods.write
    s_file_methods.write =
@@ -305,6 +307,11 @@ end
 
 function turn_on_stdio()
    s_file_methods.write = s_old_write
+   s_stdio_off = false
+end
+
+function stdio_is_off()
+   return s_stdio_off
 end
 
 --------------------------------------------------------------------------

@@ -42,6 +42,56 @@ local dbg  = require("Dbg"):dbg()
 local load = (_VERSION == "Lua 5.1") and loadstring or load
 local s_fn = false
 
+local function l_has_leading_or_trailing_ws(s)
+   return (s:find("^%s") ~= nil) or (s:find("%s$") ~= nil)
+end
+
+local s_badVirtualSeenT = {}
+local s_deferredWarnA    = {}
+
+local function l_warn_bad_module_virtual(entry)
+   local fn    = string.format("%q", s_fn)
+   local name  = string.format("%q", entry.name)
+   local mfile = string.format("%q", entry.mfile)
+   local key   = fn .. "\0" .. name .. "\0" .. mfile
+   if (s_badVirtualSeenT[key]) then
+      return
+   end
+   s_badVirtualSeenT[key] = true
+   local t = {msg="w_Bad_Module_Virtual", fn=fn, name=name, mfile=mfile}
+   if (stdio_is_off and stdio_is_off()) then
+      s_deferredWarnA[#s_deferredWarnA+1] = t
+   else
+      LmodWarning(t)
+   end
+end
+
+function report_deferred_mrc_warnings()
+   if (#s_deferredWarnA == 0) then
+      return
+   end
+   local a       = s_deferredWarnA
+   s_deferredWarnA = {}
+   for i = 1, #a do
+      LmodWarning(a[i])
+   end
+end
+
+local function l_filter_bad_modulerc_entries(modA)
+   local i = 1
+   while (i <= #modA) do
+      local entry = modA[i]
+      if (entry.action == "module_virtual" and
+          (l_has_leading_or_trailing_ws(entry.name) or
+           l_has_leading_or_trailing_ws(entry.mfile))) then
+         l_warn_bad_module_virtual(entry)
+         table.remove(modA, i)
+      else
+         i = i + 1
+      end
+   end
+end
+
 function myMRC_file()
    return s_fn
 end
@@ -92,6 +142,7 @@ function mrc_load(fn)
       end
    end
    --dbg.printT("ModA",ModA)
+   l_filter_bad_modulerc_entries(ModA)
    dbg.fini("mrc_load")
    return ModA
 end
