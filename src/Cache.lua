@@ -370,12 +370,16 @@ local function l_readCacheFile(self, mpathA, spiderTFnA, resultT)
             if (G_mpathMapT) then
                for mpath, vv in pairs(G_mpathMapT) do
                   local a = mpathParentT[mpath] or {}
-                  for _, parentMpath in pairs(vv) do
-                     local found = false
-                     for i = 1, #a do
-                        if (a[i] == parentMpath) then found = true; break end
+                  for _, parentMpathV in pairs(vv) do
+                     local parentMpathA = (type(parentMpathV) == "table") and parentMpathV or { parentMpathV }
+                     for j = 1, #parentMpathA do
+                        local parentMpath = parentMpathA[j]
+                        local found = false
+                        for i = 1, #a do
+                           if (a[i] == parentMpath) then found = true; break end
+                        end
+                        if (not found) then a[#a+1] = parentMpath end
                      end
-                     if (not found) then a[#a+1] = parentMpath end
                   end
                   mpathParentT[mpath] = a
                end

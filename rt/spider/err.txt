@@ -1026,3 +1026,17 @@ where "Foo" is the name of a module.
 To find detailed information about a particular package you
 must specify the version if there is more than one version:
    $ module spider Foo/11.1
+===========================
+step 84
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing spider elpa/1.0
+===========================
+  elpa: elpa/1.0
+    You will need to load all module(s) on any one of the lines below before the "elpa/1.0" module is available to load.
+      gcc/1.0  openmpi/1.0
+      gcc/1.0  cuda/1.0  openmpi/1.0
+===========================
+step 85
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing -t spider elpa/1.0
+===========================
+gcc/1.0  openmpi/1.0
+gcc/1.0  cuda/1.0  openmpi/1.0
