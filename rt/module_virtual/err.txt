@@ -2,7 +2,7 @@
 step 1
 lua ProjectDIR/src/lmod.in.lua shell --regression_testing --version
 ===========================
-Modules based on Lua: Version 9.2.2 2026-05-18 18:21 -05:00
+Modules based on Lua: Version 9.5.1 2026-11-30 16:33 -06:00
     https://lmod.readthedocs.io
 ===========================
 step 2
@@ -142,3 +142,63 @@ step 22
 lua ProjectDIR/src/lmod.in.lua shell --regression_testing -t avail
 ===========================
 foo/24.4.0(@foo/.stack)
+===========================
+step 23
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing avail bug
+===========================
+ProjectDIR/rt/module_virtual/mf/spider_virtual/Core
+   bug/22.2.1    bug/24.6.0 (D)
+  Where:
+   D:  Default Module
+If the avail list is too long consider trying:
+"module --default avail" or "ml -d av" to just list the default modules.
+"module overview" or "ml ov" to display the number of modules for each name.
+Use "module spider" to find all possible modules and extensions.
+Use "module keyword key1 key2 ..." to search for all possible modules matching any of the "keys".
+===========================
+step 24
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing spider bug
+===========================
+  bug:
+    Description:
+      bug built with GCC 13.2
+     Versions:
+        bug/22.2.1
+        bug/24.6.0
+  For detailed information about a specific "bug" package (including how to load the modules) use the module's full name.
+  Note that names that have a trailing (E) are extensions provided by other modules.
+  For example:
+     $ module spider bug/24.6.0
+===========================
+step 25
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing spider bug/22.2.1
+===========================
+  bug: bug/22.2.1
+    Description:
+      bug built with GCC 13.2
+    This module can be loaded directly: module load bug/22.2.1
+    Help:
+      bug .bug
+      Built with GCC 13.2
+===========================
+step 26
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing -t spider bug
+===========================
+bug/22.2.1
+bug/24.6.0
+===========================
+step 27
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing --show_hidden spider bug
+===========================
+  bug:
+    Description:
+      bug built with GCC 13.2
+     Versions:
+        bug/.bug
+        bug/21.1.1
+        bug/22.2.1
+        bug/24.6.0
+  For detailed information about a specific "bug" package (including how to load the modules) use the module's full name.
+  Note that names that have a trailing (E) are extensions provided by other modules.
+  For example:
+     $ module spider bug/24.6.0
