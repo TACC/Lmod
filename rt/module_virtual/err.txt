@@ -202,3 +202,31 @@ lua ProjectDIR/src/lmod.in.lua shell --regression_testing --show_hidden spider b
   Note that names that have a trailing (E) are extensions provided by other modules.
   For example:
      $ module spider bug/24.6.0
+===========================
+step 28
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing avail stack
+===========================
+Lmod Warning: Ignoring module_virtual/module-virtual entry with leading or trailing whitespace in file: "ProjectDIR/rt/module_virtual/mf/whitespace_name/Core/stack/.modulerc.lua"
+   name: "stack/24.6.0 "
+   mfile: "stack/.stack"
+Please remove the leading or trailing whitespace.
+No module(s) or extension(s) found!
+If the avail list is too long consider trying:
+"module --default avail" or "ml -d av" to just list the default modules.
+"module overview" or "ml ov" to display the number of modules for each name.
+Use "module spider" to find all possible modules and extensions.
+Use "module keyword key1 key2 ..." to search for all possible modules matching any of the "keys".
+===========================
+step 29
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing avail implsp
+===========================
+Lmod Warning: Ignoring module_virtual/module-virtual entry with leading or trailing whitespace in file: "ProjectDIR/rt/module_virtual/mf/whitespace_mfile/Core/implsp/.modulerc.lua"
+   name: "implsp/1.0"
+   mfile: "implsp/.impl "
+Please remove the leading or trailing whitespace.
+No module(s) or extension(s) found!
+If the avail list is too long consider trying:
+"module --default avail" or "ml -d av" to just list the default modules.
+"module overview" or "ml ov" to display the number of modules for each name.
+Use "module spider" to find all possible modules and extensions.
+Use "module keyword key1 key2 ..." to search for all possible modules matching any of the "keys".

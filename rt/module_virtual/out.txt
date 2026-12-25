@@ -247,3 +247,23 @@ MODULEPATH=ProjectDIR/rt/module_virtual/mf/spider_virtual/Core;
 export MODULEPATH;
 _ModuleTable_='_ModuleTable_={MTversion=3,depthT={},family={},mT={},mpathA={"ProjectDIR/rt/module_virtual/mf/spider_virtual/Core",},systemBaseMPATH="ProjectDIR/rt/module_virtual/mf/spider_virtual/Core",}';
 export _ModuleTable_;
+===========================
+step 28
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing avail stack
+===========================
+__LMOD_REF_COUNT_MODULEPATH=ProjectDIR/rt/module_virtual/mf/whitespace_name/Core:1;
+export __LMOD_REF_COUNT_MODULEPATH;
+MODULEPATH=ProjectDIR/rt/module_virtual/mf/whitespace_name/Core;
+export MODULEPATH;
+_ModuleTable_='_ModuleTable_={MTversion=3,depthT={},family={},mT={},mpathA={"ProjectDIR/rt/module_virtual/mf/whitespace_name/Core",},systemBaseMPATH="ProjectDIR/rt/module_virtual/mf/whitespace_name/Core",}';
+export _ModuleTable_;
+===========================
+step 29
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing avail implsp
+===========================
+__LMOD_REF_COUNT_MODULEPATH=ProjectDIR/rt/module_virtual/mf/whitespace_mfile/Core:1;
+export __LMOD_REF_COUNT_MODULEPATH;
+MODULEPATH=ProjectDIR/rt/module_virtual/mf/whitespace_mfile/Core;
+export MODULEPATH;
+_ModuleTable_='_ModuleTable_={MTversion=3,depthT={},family={},mT={},mpathA={"ProjectDIR/rt/module_virtual/mf/whitespace_mfile/Core",},systemBaseMPATH="ProjectDIR/rt/module_virtual/mf/whitespace_mfile/Core",}';
+export _ModuleTable_;
