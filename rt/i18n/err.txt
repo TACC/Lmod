@@ -122,7 +122,7 @@ Chercher avec Lmod:
   Toutes les sous-commandes de recherche (spider, list, avail, keyword) supportent les expressions régulières :
   -r spider           '^p'          Trouve tous les modules qui débutent par `p' or `P'
   -r spider           mpi           Trouve tous les modules qui ont "mpi" dans leur nom.
-  -r spider           'mpi$         Trouve tous les modules dont le nom se termine par "mpi".
+  -r spider           'mpi$'        Trouve tous les modules dont le nom se termine par "mpi".
 Gérer une collection de modules :
   save | s                          Sauvegarde la liste actuelle de modules vers une collection "default" définie par l'usage.
   save | s            name          Sauvegarde la liste actuelle de modules vers une collection nommée "name".
