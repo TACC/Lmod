@@ -621,6 +621,7 @@ function M.buildDbT(self, mpathMapT, spiderT, dbT)
    local function l_cmp(a,b)
       return a[1] > b[1]
    end
+   local implT = {}
    local function l_buildDbT_helper(mpath, sn, v, T)
       local kind = false
       if (next(v.fileT) ~= nil) then
@@ -645,6 +646,9 @@ function M.buildDbT(self, mpathMapT, spiderT, dbT)
             kind          = resultT.moduleKindT.kind
             if (not vv.dot_version and (kind ~= "hard")) then
                T[vv.fn]  = t
+               local mpathT = implT[mpath] or {}
+               implT[mpath] = mpathT
+               mpathT[fullName] = { t = t, fn = vv.fn, sn = sn }
             end
          end
       end
@@ -676,6 +680,42 @@ function M.buildDbT(self, mpathMapT, spiderT, dbT)
             local T = dbT[sn] or {}
             l_buildDbT_helper(mpath, sn, v, T)
             dbT[sn] = T
+         end
+      end
+   end
+
+   -- Add module_virtual entries (declared in .modulerc/.modulerc.lua) that
+   -- have no modulefile of their own.  They are cloned from the implementation
+   -- modulefile entry so spider can find them like avail does.  Done here
+   -- (not during the directory walk) so existing spider caches work too.
+   for mpath, vv in pairs(spiderT) do
+      if (mpath ~= 'version' and keepT[mpath] and implT[mpath]) then
+         for virtualName, mfile in mrc:pairsForMRC_virtual_at_mpath(mpath) do
+            local impl = implT[mpath][mfile]
+            if (impl) then
+               local sn      = impl.sn or virtualName:match("^([^/]+)") or virtualName
+               local version = extractVersion(virtualName, sn) or virtualName:match("([^/]+)$") or ""
+               local key     = impl.fn .. "::" .. virtualName
+               local T       = dbT[sn] or {}
+               if (T[key] == nil) then
+                  local t = {}
+                  for i = 1, #dbT_keyA do
+                     local k = dbT_keyA[i]
+                     t[k] = impl.t[k]
+                  end
+                  if (impl.t.parentAA) then t.parentAA = impl.t.parentAA end
+                  if (impl.t.depT)     then t.depT     = impl.t.depT     end
+                  t.mpath    = mpath
+                  t.fullName = virtualName
+                  local pV   = (version ~= "") and parseVersion(version) or "M.*zfinal"
+                  t.pV       = pV
+                  t.wV       = pV
+                  local resultT = mrc:isVisible{fullName=virtualName, sn=sn, fn=key, mpath=mpath}
+                  t.hidden   = not resultT.isVisible
+                  T[key]     = t
+                  dbT[sn]    = T
+               end
+            end
          end
       end
    end
