@@ -64,6 +64,10 @@ All lua modulerc files support the following commands:
    ordinary modules (the hidden implementation is not shown with an arrow).
    ``module_alias`` entries continue to appear under ``Global Aliases``.
 
+   Leading or trailing whitespace is not allowed in *virtual_name* or
+   *implementation*. Lmod ignores such an entry and prints a warning naming the
+   modulerc file so the author can correct it.
+
    Background and use cases are described in `Lmod issue #818`_.
 
 .. _`Lmod issue #818`: https://github.com/TACC/Lmod/issues/818
