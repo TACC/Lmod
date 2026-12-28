@@ -9,14 +9,14 @@ function M.branchStr()
    end
    return s == "" and s or "[branch: "..s.."]"
 end
-function M.tag()  return "9.5.1"   end
+function M.tag()  return "9.5.2"   end
 function M.git()
-   local s = "9.5.1"
+   local s = "9.5.2"
    if (s == "@" .. "git@") then s = "" end
    if (s == M.tag()      ) then s = "" end
    return s == "" and s or "("..s..")"
 end
-function M.date() return "2026-11-30 16:33 -06:00" end
+function M.date() return "2026-12-28 21:52 +00:00" end
 function M.name()
   local a = {}
   a[#a+1] = M.tag()
