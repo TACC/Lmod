@@ -402,6 +402,9 @@ function M.findAllModules(self, mpathA, spiderT, brokenT, mpathMapT)
    dbg.printT("mpathMapT",mpathMapT)
    --mcp = mcp_old
    mcp = mcpStack:pop()
+   if (report_deferred_mrc_warnings) then
+      report_deferred_mrc_warnings()
+   end
    dbg.print{"Setting mcp to ", mcp:name(),"\n"}
    dbg.fini("Spider:findAllModules")
 end
