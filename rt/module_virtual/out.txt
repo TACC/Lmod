@@ -205,3 +205,45 @@ MODULEPATH=ProjectDIR/rt/module_virtual/mf/alias_hide/Core;
 export MODULEPATH;
 _ModuleTable_='_ModuleTable_={MTversion=3,depthT={},family={},mT={},mpathA={"ProjectDIR/rt/module_virtual/mf/alias_hide/Core",},systemBaseMPATH="ProjectDIR/rt/module_virtual/mf/alias_hide/Core",}';
 export _ModuleTable_;
+===========================
+step 23
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing avail bug
+===========================
+__LMOD_REF_COUNT_MODULEPATH=ProjectDIR/rt/module_virtual/mf/spider_virtual/Core:1;
+export __LMOD_REF_COUNT_MODULEPATH;
+MODULEPATH=ProjectDIR/rt/module_virtual/mf/spider_virtual/Core;
+export MODULEPATH;
+_ModuleTable_='_ModuleTable_={MTversion=3,depthT={},family={},mT={},mpathA={"ProjectDIR/rt/module_virtual/mf/spider_virtual/Core",},systemBaseMPATH="ProjectDIR/rt/module_virtual/mf/spider_virtual/Core",}';
+export _ModuleTable_;
+===========================
+step 24
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing spider bug
+===========================
+MODULEPATH=ProjectDIR/rt/module_virtual/mf/spider_virtual/Core;
+export MODULEPATH;
+_ModuleTable_='_ModuleTable_={MTversion=3,depthT={},family={},mT={},mpathA={"ProjectDIR/rt/module_virtual/mf/spider_virtual/Core",},systemBaseMPATH="ProjectDIR/rt/module_virtual/mf/spider_virtual/Core",}';
+export _ModuleTable_;
+===========================
+step 25
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing spider bug/22.2.1
+===========================
+MODULEPATH=ProjectDIR/rt/module_virtual/mf/spider_virtual/Core;
+export MODULEPATH;
+_ModuleTable_='_ModuleTable_={MTversion=3,depthT={},family={},mT={},mpathA={"ProjectDIR/rt/module_virtual/mf/spider_virtual/Core",},systemBaseMPATH="ProjectDIR/rt/module_virtual/mf/spider_virtual/Core",}';
+export _ModuleTable_;
+===========================
+step 26
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing -t spider bug
+===========================
+MODULEPATH=ProjectDIR/rt/module_virtual/mf/spider_virtual/Core;
+export MODULEPATH;
+_ModuleTable_='_ModuleTable_={MTversion=3,depthT={},family={},mT={},mpathA={"ProjectDIR/rt/module_virtual/mf/spider_virtual/Core",},systemBaseMPATH="ProjectDIR/rt/module_virtual/mf/spider_virtual/Core",}';
+export _ModuleTable_;
+===========================
+step 27
+lua ProjectDIR/src/lmod.in.lua shell --regression_testing --show_hidden spider bug
+===========================
+MODULEPATH=ProjectDIR/rt/module_virtual/mf/spider_virtual/Core;
+export MODULEPATH;
+_ModuleTable_='_ModuleTable_={MTversion=3,depthT={},family={},mT={},mpathA={"ProjectDIR/rt/module_virtual/mf/spider_virtual/Core",},systemBaseMPATH="ProjectDIR/rt/module_virtual/mf/spider_virtual/Core",}';
+export _ModuleTable_;

@@ -1,0 +1,5 @@
+module_virtual("bug/21.1.1", "bug/.bug")
+module_virtual("bug/22.2.1", "bug/.bug")
+module_virtual("bug/24.6.0", "bug/.bug")
+hide_version("bug/21.1.1")
+module_version("bug/24.6.0", "default")
