@@ -7,8 +7,7 @@ jobs:
       strategy:
         matrix:
           os: [ubuntu-latest, macos-latest]
-          # 5.5 excluded: luaposix/lua-term/etc lack 5.5 support (as of 2026-02)
-          luaVersion: ["5.4", "5.3", "5.2", "5.1"]
+          luaVersion: ["5.5", "5.4", "5.3", "5.2", "5.1"]
       steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -68,7 +67,7 @@ jobs:
             install_once
           fi
       - name: set up lua
-        uses: leafo/gh-actions-lua@v10
+        uses: leafo/gh-actions-lua@v13
         with:
           luaVersion: ${{ matrix.luaVersion }}
       - name: install luarocks
