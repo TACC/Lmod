@@ -35,7 +35,7 @@
 require("strict")
 require("lmod_system_execute")
 local hook    = require("Hook")
-local uname   = require("posix").uname
+local utsname = require("posix.sys.utsname")
 local cosmic  = require("Cosmic"):singleton()
 local syshost = cosmic:value("LMOD_SYSHOST")
 
@@ -60,7 +60,7 @@ function load_hook(t)
 
    if (mode() ~= "load") then return end
    local user        = os.getenv("USER")
-   local host        = syshost or uname("%n")
+   local host        = syshost or utsname.uname().nodename
    local currentTime = epoch()
    local msg         = string.format("user=%s module=%s path=%s host=%s time=%f",
                                      user, t.modFullName, t.fn, host, currentTime)

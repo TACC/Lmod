@@ -57,7 +57,32 @@ require("declare")
 local dbg      = require("Dbg"):dbg()
 local lfs      = require("lfs")
 local realpath = require("posix.stdlib").realpath
+local utsname  = require("posix.sys.utsname")
+local unistd   = require("posix.unistd")
 sandbox_run    = false
+
+local function l_uname(fmt)
+   local u = utsname.uname()
+   if (fmt == nil) then
+      return table.concat({u.sysname, u.nodename, u.release, u.version, u.machine}, " ")
+   end
+   return (fmt:gsub("%%([nsrvm])", {
+      n = u.nodename, s = u.sysname, r = u.release,
+      v = u.version, m = u.machine,
+   }))
+end
+
+local s_hostid = unistd.gethostid or posix.hostid
+local s_openlog, s_closelog, s_syslog
+if (type(posix.syslog) == "table") then
+   s_openlog  = posix.syslog.openlog
+   s_closelog = posix.syslog.closelog
+   s_syslog   = posix.syslog.syslog
+else
+   s_openlog  = posix.openlog
+   s_closelog = posix.closelog
+   s_syslog   = posix.syslog
+end
 
 local s_old_write    = nil
 local s_file_methods = nil
@@ -252,10 +277,10 @@ local sandbox_env = {
   ------------------------------------------------------------
   -- posix functions
   ------------------------------------------------------------
-  posix = { uname = posix.uname, setenv = posix.setenv,
-            hostid = posix.hostid, open = posix.open,
-            openlog = posix.openlog, closelog = posix.closelog,
-            syslog = posix.syslog},
+  posix = { uname = l_uname, setenv = posix.setenv,
+            hostid = s_hostid, open = posix.open,
+            openlog = s_openlog, closelog = s_closelog,
+            syslog = s_syslog},
 
   ------------------------------------------------------------
   -- Misc functions

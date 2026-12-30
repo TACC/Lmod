@@ -33,8 +33,8 @@
 --------------------------------------------------------------------------
 
 require("strict")
-local hook   = require("Hook")
-local uname  = require("posix").uname
+local hook    = require("Hook")
+local utsname = require("posix.sys.utsname")
 
 -- By using the hook.register function, this function "load_hook" is called
 -- ever time a module is loaded with the file name and the module name.
@@ -57,7 +57,7 @@ function load_hook(t)
 
    if (mode() ~= "load") then return end
    local user        = os.getenv("USER")
-   local host        = uname("%n")
+   local host        = utsname.uname().nodename
    local currentTime = epoch()
    local jobid       = os.getenv("JOB_ID") or "unknown"
    local msg         = string.format("USER=%s JOB_ID=%s MODULE=%s FULLPATH=%s HOST=%s TIME=%f",
