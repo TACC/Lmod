@@ -55,6 +55,7 @@ package.cpath  = sys_lua_cpath
 _G._DEBUG      = false
 local posix    = require("posix")
 local realpath = require("posix.stdlib").realpath
+local utsname  = require("posix.sys.utsname")
 local access   = posix.access
 local stderr   = io.stderr
 
@@ -731,7 +732,7 @@ function xmlSoftwarePage(dbT)
    local translateT = { ls4 = "lonestar" }
 
 
-   local hostName = posix.uname("%n")
+   local hostName = utsname.uname().nodename
    local i        = hostName:find("%.") or 0
    local host     = hostName:sub(i+1,-1)
    host           = host:gsub("%..*","")

@@ -49,7 +49,7 @@ package.path   = sys_lua_path
 package.cpath  = sys_lua_cpath
 
 _G._DEBUG      = false
-local posix    = require("posix")
+local gettimeofday = require("posix.sys.time").gettimeofday
 local realpath = require("posix.stdlib").realpath
 local arg_0    = realpath(arg[0])
 
@@ -73,18 +73,18 @@ _G._DEBUG   = false               -- Required by the new lua posix
 
 ---------------------------------------------------------------------
 -- Build the Epoch function.  This function returns the *epoch*
--- depending on what version of posix.gettimeofday is installed.
+-- depending on what version of posix.sys.time.gettimeofday is installed.
 function build_epoch()
-   if (posix.gettimeofday) then
-      local x1, x2 = posix.gettimeofday()
+   if (gettimeofday) then
+      local x1, x2 = gettimeofday()
       if (x2 == nil) then
          epoch = function()
-            local t = posix.gettimeofday()
-            return t.sec + t.usec*1.0e-6
+            local t = gettimeofday()
+            return t.tv_sec + t.tv_usec*1.0e-6
          end
       else
          epoch = function()
-            local t1, t2 = posix.gettimeofday()
+            local t1, t2 = gettimeofday()
             return t1 + t2*1.0e-6
          end
       end

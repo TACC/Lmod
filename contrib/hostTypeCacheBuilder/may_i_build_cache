@@ -14,7 +14,7 @@ local Optiks    = require("Optiks")
 local concatTbl = table.concat
 local dbg       = Dbg:dbg()
 local lfs       = require("lfs")
-local posix     = require("posix")
+local utsname   = require("posix.sys.utsname")
 
 local s_masterTbl = {}
 
@@ -80,7 +80,7 @@ function main()
    -- Am I in hostT?.  Start with the complete name and peel back one name
    -- at a time.
 
-   myHostName = posix.uname("%n")
+   myHostName = utsname.uname().nodename
    local hostIdx = -1
    while(true) do
       dbg.print{"myHostName: ",myHostName,"\n"}

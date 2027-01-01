@@ -2,8 +2,7 @@
 inactiveTbl = { Darwin = 1, }
 _G._DEBUG   = false               -- Required by the new lua posix
 local function isActive()
-   local posix  = require("posix")
-   local osName = posix.uname("%s")
+   local osName = require("posix.sys.utsname").uname().sysname
    return (not inactiveTbl[osName])
 end
 

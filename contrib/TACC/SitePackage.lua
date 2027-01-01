@@ -46,7 +46,7 @@ PkgBase       = require("PkgBase")
 local hook    = require("Hook")
 local lfs     = require("lfs")
 local getenv  = os.getenv
-local uname   = require("posix").uname
+local utsname = require("posix.sys.utsname")
 local cosmic  = require("Cosmic"):singleton()
 local syshost = cosmic:value("LMOD_SYSHOST")
 
@@ -76,7 +76,7 @@ local function l_load_hook(t)
    local host        = syshost
    if (not host) then
       local i,j, first
-      i,j, first, host = uname("%n"):find("([^.]*)%.([^.]*)%.")
+      i,j, first, host = utsname.uname().nodename:find("([^.]*)%.([^.]*)%.")
       if (not host) then
          local fullhost = capture("hostname -f"):trim()
          if (fullhost:find("%.")) then
