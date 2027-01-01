@@ -121,7 +121,25 @@ local function l_processNewModulePATH(path)
    local t           = mpathMapT[mpath_new] or {}
 
    if (mpath_new ~= mpath_old) then
-      t[fullName]          = mpath_old
+      local prev = t[fullName]
+      if (prev == nil) then
+         t[fullName] = mpath_old
+      elseif (type(prev) == "table") then
+         local found = false
+         for i = 1, #prev do
+            if (prev[i] == mpath_old) then
+               found = true
+               break
+            end
+         end
+         if (not found) then
+            prev[#prev+1] = mpath_old
+         end
+      elseif (prev ~= mpath_old) then
+         -- Same module fullName can prepend the same mpath from different
+         -- parent locations in the hierarchy; keep every parent edge.
+         t[fullName] = { prev, mpath_old }
+      end
       mpathMapT[mpath_new] = t
       moduleT.changeMPATH  = true
    end
@@ -402,6 +420,9 @@ function M.findAllModules(self, mpathA, spiderT, brokenT, mpathMapT)
    dbg.printT("mpathMapT",mpathMapT)
    --mcp = mcp_old
    mcp = mcpStack:pop()
+   if (report_deferred_mrc_warnings) then
+      report_deferred_mrc_warnings()
+   end
    dbg.print{"Setting mcp to ", mcp:name(),"\n"}
    dbg.fini("Spider:findAllModules")
 end
@@ -485,6 +506,13 @@ local function l_build_parentT(keepT, mpathMapT)
    dbg.printT("keepT",keepT)
    dbg.printT("mpathMapT",mpathMapT)
 
+   local function l_parentMpathList(v)
+      if (type(v) == "table") then
+         return v
+      end
+      return { v }
+   end
+
    local function l_build_parentT_helper( mpath, fullNameA, fullNameT)
       dbg.start{"l_build_parentT_helper(mpath, fullNameA, fullNameT)"}
       dbg.print{"mpath: ",mpath,"\n"}
@@ -496,15 +524,19 @@ local function l_build_parentT(keepT, mpathMapT)
          resultA = { fullNameA }
       else
          resultA = {}
-         for fullName, mpath2 in pairs(mpathMapT[mpath]) do
+         for fullName, mpath2v in pairs(mpathMapT[mpath]) do
             if (not fullNameT[fullName]) then
-               local tmpA    = copy(fullNameA)
-               local tmpT    = copy(fullNameT)
-               if (keepT[mpath2]) then
-                  tmpA[#tmpA+1]  = fullName
-                  tmpT[fullName] = true
+               local mpath2A = l_parentMpathList(mpath2v)
+               for m = 1, #mpath2A do
+                  local mpath2  = mpath2A[m]
+                  local tmpA    = copy(fullNameA)
+                  local tmpT    = copy(fullNameT)
+                  if (keepT[mpath2]) then
+                     tmpA[#tmpA+1]  = fullName
+                     tmpT[fullName] = true
+                  end
+                  resultA = extend(resultA, l_build_parentT_helper(mpath2, tmpA, tmpT))
                end
-               resultA = extend(resultA, l_build_parentT_helper(mpath2, tmpA, tmpT))
             end
          end
       end
@@ -518,8 +550,11 @@ local function l_build_parentT(keepT, mpathMapT)
       parentT[mpath] = {}
       local A        = parentT[mpath]
 
-      for fullName, mpath2 in pairs(v) do
-         A = extend(A, l_build_parentT_helper(mpath2, {fullName}, {[fullName] = true}))
+      for fullName, mpath2v in pairs(v) do
+         local mpath2A = l_parentMpathList(mpath2v)
+         for m = 1, #mpath2A do
+            A = extend(A, l_build_parentT_helper(mpath2A[m], {fullName}, {[fullName] = true}))
+         end
       end
    end
 
@@ -541,15 +576,19 @@ local function l_build_mpathParentT(mpathMapT)
    for mpath, vv in pairs(mpathMapT) do
       local a = mpathParentT[mpath] or {}
       for k, v in pairs(vv) do
-         local found = false
-         for i = 1,#a do
-            if (a[i] == v) then
-               found = true
-               break
+         local vA = (type(v) == "table") and v or { v }
+         for m = 1, #vA do
+            local parentMpath = vA[m]
+            local found = false
+            for i = 1,#a do
+               if (a[i] == parentMpath) then
+                  found = true
+                  break
+               end
             end
-         end
-         if (not found) then
-            a[#a+1] = v
+            if (not found) then
+               a[#a+1] = parentMpath
+            end
          end
       end
       mpathParentT[mpath]  = a
@@ -621,6 +660,7 @@ function M.buildDbT(self, mpathMapT, spiderT, dbT)
    local function l_cmp(a,b)
       return a[1] > b[1]
    end
+   local implT = {}
    local function l_buildDbT_helper(mpath, sn, v, T)
       local kind = false
       if (next(v.fileT) ~= nil) then
@@ -645,6 +685,9 @@ function M.buildDbT(self, mpathMapT, spiderT, dbT)
             kind          = resultT.moduleKindT.kind
             if (not vv.dot_version and (kind ~= "hard")) then
                T[vv.fn]  = t
+               local mpathT = implT[mpath] or {}
+               implT[mpath] = mpathT
+               mpathT[fullName] = { t = t, fn = vv.fn, sn = sn }
             end
          end
       end
@@ -676,6 +719,42 @@ function M.buildDbT(self, mpathMapT, spiderT, dbT)
             local T = dbT[sn] or {}
             l_buildDbT_helper(mpath, sn, v, T)
             dbT[sn] = T
+         end
+      end
+   end
+
+   -- Add module_virtual entries (declared in .modulerc/.modulerc.lua) that
+   -- have no modulefile of their own.  They are cloned from the implementation
+   -- modulefile entry so spider can find them like avail does.  Done here
+   -- (not during the directory walk) so existing spider caches work too.
+   for mpath, vv in pairs(spiderT) do
+      if (mpath ~= 'version' and keepT[mpath] and implT[mpath]) then
+         for virtualName, mfile in mrc:pairsForMRC_virtual_at_mpath(mpath) do
+            local impl = implT[mpath][mfile]
+            if (impl) then
+               local sn      = impl.sn or virtualName:match("^([^/]+)") or virtualName
+               local version = extractVersion(virtualName, sn) or virtualName:match("([^/]+)$") or ""
+               local key     = impl.fn .. "::" .. virtualName
+               local T       = dbT[sn] or {}
+               if (T[key] == nil) then
+                  local t = {}
+                  for i = 1, #dbT_keyA do
+                     local k = dbT_keyA[i]
+                     t[k] = impl.t[k]
+                  end
+                  if (impl.t.parentAA) then t.parentAA = impl.t.parentAA end
+                  if (impl.t.depT)     then t.depT     = impl.t.depT     end
+                  t.mpath    = mpath
+                  t.fullName = virtualName
+                  local pV   = (version ~= "") and parseVersion(version) or "M.*zfinal"
+                  t.pV       = pV
+                  t.wV       = pV
+                  local resultT = mrc:isVisible{fullName=virtualName, sn=sn, fn=key, mpath=mpath}
+                  t.hidden   = not resultT.isVisible
+                  T[key]     = t
+                  dbT[sn]    = T
+               end
+            end
          end
       end
    end
@@ -1480,17 +1559,24 @@ function M._Level2(self, sn, fullName, entryA, entryPA, possibleA, tailMsg, key)
                d[k] = 1
             end
          end
+         local function l_hier_line_cmp(a, b)
+            local na, nb = 0, 0
+            for _ in a:gmatch("%S+") do na = na + 1 end
+            for _ in b:gmatch("%S+") do nb = nb + 1 end
+            if (na ~= nb) then return na < nb end
+            return a < b
+         end
          local x = {}
          c = {}
          for k in pairs(d) do
             c[#c+1] = k
             x[#x+1] = k:gsub("^ *","")
          end
-         table.sort(c)
+         table.sort(c, l_hier_line_cmp)
          c[#c+1] = " "
          ia = ia + 1; a[ia] = concatTbl(c,"\n")
          if (terse) then
-            table.sort(x)
+            table.sort(x, l_hier_line_cmp)
             return concatTbl(x,"\n")
          end
       end

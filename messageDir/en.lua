@@ -360,6 +360,12 @@ The system default contains no modules
   $  module --force save %{name}
 ]==], --
      w_System_Reserved     = "The named collection 'system' is reserved. Please choose another name.\n",
+     w_Bad_Module_Virtual  = [==[
+Ignoring module_virtual/module-virtual entry with leading or trailing whitespace in file: %{fn}
+   name: %{name}
+   mfile: %{mfile}
+Please remove the leading or trailing whitespace.
+]==],
      w_Ignore_Whitespace_Fn = [==[
 Ignoring module tree entry with leading or trailing whitespace: %{dir}/%{fn}. Please rename or remove this file.
 ]==],

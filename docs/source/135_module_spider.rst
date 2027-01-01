@@ -141,6 +141,17 @@ Finally, you can perform regular expression matches with::
 
   $ module -r spider '.*hdf5.*'
 
+Note that Lmod uses Lua patterns for regular expression matching, and
+some characters have a different meaning than in other regular
+expression dialects.  For example, ``-`` is special in Lua patterns and
+must be escaped with ``%``.  To find module names containing
+``petsc/3.26-complex`` use::
+
+  $ module -r avail 'petsc/3.26%-complex.*'
+
+Without the ``%`` escape, ``petsc/3.26-complex.*`` does not match a
+literal hyphen.
+
 
 
 Level 2: module spider name/version

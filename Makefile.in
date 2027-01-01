@@ -254,14 +254,20 @@ echo:
 
 man_pages: $(DESTDIR)$(MAN_PAGES) $(DESTDIR)$(MAN_PAGES_CAT)
         ifeq ($(PATH_TO_POD2MAN), UNKNOWN_POD2MAN)
-	   LUA_CPATH='$(MY_PACKAGE)/lib/?.so;$(SYS_LUA_CPATH);;'                   \
-             LUA_PATH='$(MY_PACKAGE)/libexec/?.lua;$(SYS_LUA_PATH);;'              \
-             $(PATH_TO_LUA) $(srcdir)/src/lmod.in.lua bash --help 2> $(DESTDIR)$(MAN_PAGES_CAT)/module.1
+	   LUA_CPATH='$(DESTDIR)$(LIB)/?.so;$(LIB)/?.so;$(srcdir)/pkgs/luafilesystem/?.so;$(SYS_LUA_CPATH);;' \
+             LUA_PATH='$(DESTDIR)$(LIBEXEC)/?.lua;$(LIBEXEC)/?.lua;$(SYS_LUA_PATH);;' \
+             $(PATH_TO_LUA) $(srcdir)/src/lmod.in.lua bash --help                  \
+                 2> $(DESTDIR)$(MAN_PAGES_CAT)/module.1 ||                         \
+	   { cat $(DESTDIR)$(MAN_PAGES_CAT)/module.1 >&2;                          \
+	     $(RM) $(DESTDIR)$(MAN_PAGES_CAT)/module.1; exit 1; }
 	    chmod $(MODE_R) $(DESTDIR)$(MAN_PAGES_CAT)/module.1
         else
-	   LUA_CPATH='$(MY_PACKAGE)/lib/?.so;$(SYS_LUA_CPATH);;'                   \
-             LUA_PATH='$(MY_PACKAGE)/libexec/?.lua;$(SYS_LUA_PATH);;'              \
-             $(PATH_TO_LUA) $(srcdir)/src/lmod.in.lua bash --pod 2> $(DESTDIR)$(MAN_PAGES)/module.pod
+	   LUA_CPATH='$(DESTDIR)$(LIB)/?.so;$(LIB)/?.so;$(srcdir)/pkgs/luafilesystem/?.so;$(SYS_LUA_CPATH);;' \
+             LUA_PATH='$(DESTDIR)$(LIBEXEC)/?.lua;$(LIBEXEC)/?.lua;$(SYS_LUA_PATH);;' \
+             $(PATH_TO_LUA) $(srcdir)/src/lmod.in.lua bash --pod                   \
+                 2> $(DESTDIR)$(MAN_PAGES)/module.pod ||                           \
+	   { cat $(DESTDIR)$(MAN_PAGES)/module.pod >&2;                            \
+	     $(RM) $(DESTDIR)$(MAN_PAGES)/module.pod; exit 1; }
 	   $(PATH_TO_POD2MAN) $(DESTDIR)$(MAN_PAGES)/module.pod   > $(DESTDIR)$(MAN_PAGES)/module.1
 	   $(RM) $(DESTDIR)$(MAN_PAGES)/module.pod
 	   chmod $(MODE_R) $(DESTDIR)$(MAN_PAGES)/module.1

@@ -62,7 +62,13 @@ standard TCL language.
 **family NAME** :
    A user can only have one family "name" loaded at a time. For
    example family("compiler") would mean that a user could only have
-   one compiler loaded at a time. 
+   one compiler loaded at a time. Lmod learns a module belongs to a
+   family when the directive is evaluated. When another module in that
+   family is already loaded, Lmod finishes evaluating the new modulefile,
+   then unloads the previous family member and the new modulefile and
+   reloads the new modulefile; dependencies loaded during evaluation are
+   unloaded and reloaded with it. The placement of family within the
+   modulefile does not change this sequence.
 
 **is-loaded NAME** :
    Return true when module "NAME" is loaded.
